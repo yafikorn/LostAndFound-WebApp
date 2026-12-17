@@ -1,0 +1,32 @@
+# Lets the app run when this folder is copied straight into XAMPP htdocs.
+# Every request is routed into public/; the rest of the project (.env, includes/,
+# storage/, database/, setup/) is never served.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles (.env, .git, .htaccess) and private folders.
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(includes|storage|database|setup)(/|$) - [F,L]
+
+    # Everything else is served from public/.
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Second layer in case mod_rewrite is off.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Request size limits (photo max 2 MB + form fields).
+LimitRequestBody 5242880
+
+<IfModule php_module>
+    php_flag display_errors Off
+    php_value upload_max_filesize 3M
+    php_value post_max_size 4M
+    php_value max_file_uploads 1
+</IfModule>

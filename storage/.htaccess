@@ -1,0 +1,5 @@
+# Uploaded photos, logs, and sessions are never served directly.
+Require all denied
+<IfModule php_module>
+    php_flag engine off
+</IfModule>

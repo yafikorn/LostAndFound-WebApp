@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+
+# Runtime data
+storage/uploads/*
+storage/logs/*
+storage/sessions/*
+!storage/uploads/.gitkeep
+!storage/logs/.gitkeep
+!storage/sessions/.gitkeep
+!storage/.htaccess
+*.log
+
+# Archives and database dumps
+*.zip
+*.sql.gz
+*.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
